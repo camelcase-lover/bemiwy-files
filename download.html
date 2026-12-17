@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bemiwy POS - Download Center</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- OPEN GRAPH -->
+    <meta property="og:title" content="Download Bemiwy POS">
+    <meta property="og:description" content="Download Bemiwy POS for Windows and Android.">
+    <meta property="og:image" content="bemiwy_logo.png">
+    <meta property="og:type" content="website">
+
+    <style>
+        :root {
+            --navy: #1B2035;
+            --blue: #1769AA;
+            --light-bg: #F4F8FD;
+            --text-dark: #18324B;
+            --text-light: #627A91;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        nav {
+            background-color: var(--navy);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-container img {
+            height: 32px;
+            border-radius: 6px;
+        }
+
+        .brand-container h1 {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 600;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--white);
+            font-size: 28px;
+            user-select: none;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            z-index: 20;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -50vw;
+            width: 50vw;
+            height: 100vh;
+            background-color: var(--navy);
+            z-index: 30;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            transition: left 0.3s ease;
+            box-shadow: 4px 0 12px rgba(0,0,0,0.2);
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 12px;
+        }
+
+        .mobile-close {
+            color: var(--white);
+            font-size: 24px;
+            text-align: right;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 80px auto;
+            padding: 0 20px;
+            flex: 1;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .download-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(23, 105, 170, 0.08);
+            border: 1px solid #D5E2F0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .download-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .platform-info {
+            text-align: left;
+        }
+
+        .platform-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .file-type {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .btn-download {
+            background-color: var(--blue);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-download:hover {
+            background-color: #125082;
+        }
+
+        .btn-download svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-light);
+            font-size: 13px;
+            border-top: 1px solid #D5E2F0;
+            background-color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .download-card { flex-direction: column; gap: 20px; text-align: center; }
+            .platform-info { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand-container">
+            <img src="bemiwy_logo.png" alt="Bemiwy Logo">
+            <h1>BEMIWY POS</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="download.html">Download</a>
+            <a href="bugs.html">Bugs</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileOverlay" onclick="toggleMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-close" onclick="toggleMenu()">&times;</div>
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a href="bugs.html">Bugs</a>
+    </div>
+
+    <div class="container">
+        <h2>Download Center</h2>
+        <p class="subtitle">Download and enjoy the software on your preferred platform.</p>
+
+        <div class="download-card">
+            <div class="platform-info">
+                <div class="platform-name">Windows</div>
+                <div class="file-type">Release 1.0.0 (.exe)</div>
+            </div>
+            <a href="https://archive.org/download/bemiwy-pos-installer_20261205/Bemiwy%20POS%20installer.msi" download class="btn-download">
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                Download
+            </a>
+        </div>
+
+        <div class="download-card">
+            <div class="platform-info">
+                <div class="platform-name">Android</div>
+                <div class="file-type">Release 1.0.0 (.apk)</div>
+            </div>
+            <a href="https://archive.org/download/app-release_20261118_1554/app-release.apk" class="btn-download">
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                Download
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; <span id="year"></span> Bemiwy POS. All rights reserved.
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.getElementById('mobileOverlay').classList.toggle('active');
+        }
+    </script>
+</body>
+    </html>
